@@ -39,6 +39,9 @@ Interfaz gráfica sencilla (Tkinter) que envuelve a `yt-dlp` y `ffmpeg`. Pegas e
 - MP4: prefiere H.264 + AAC para que abra en cualquier reproductor.
 - Descarga solo el video del link, aunque venga dentro de una playlist.
 - Barra de progreso, botón para abrir la carpeta de destino y descarga en un hilo aparte para no congelar la ventana.
+- **Descargar en…**: elige otra carpeta solo para esa descarga; la de siempre (`Descargas\musica`) no cambia.
+- Historial de las últimas 30 descargas (título, extensión, duración y ubicación), guardado en `%APPDATA%\descargador-yt\historial.json`. Doble clic en una fila la muestra en el Explorador.
+- Ícono propio y acceso directo al escritorio.
 - Descarga con Enter y validación de que el link empiece con `http://` o `https://`.
 
 ## Tecnologías
@@ -67,7 +70,13 @@ No hay dependencias de pip que instalar; solo se necesitan `yt-dlp` y `ffmpeg` (
 
 ## Uso
 
-Doble clic en `descargador.pyw` (o `pythonw descargador.pyw`), pega el link, elige MP3 o MP4 y presiona **Descargar**.
+Doble clic en `descargador.pyw` (o `pythonw descargador.pyw`), pega el link, elige MP3 o MP4 y presiona **Descargar** (o **Descargar en…** para elegir otra carpeta esa vez).
+
+Para crear el acceso directo en el escritorio con el ícono de la app:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File crear_acceso_directo.ps1
+```
 
 Si deja de funcionar, casi siempre se arregla actualizando `yt-dlp`, ya que YouTube cambia con frecuencia:
 
@@ -82,7 +91,9 @@ winget upgrade yt-dlp.yt-dlp
 ## Estructura del proyecto
 
 ```
-descargador.pyw   # Aplicación completa (interfaz y llamada a yt-dlp)
+descargador.pyw           # Aplicación completa (interfaz, historial y llamada a yt-dlp)
+crear_acceso_directo.ps1  # Crea el acceso directo en el escritorio
+assets/icono.ico          # Ícono de la app (assets/generar_icono.py lo regenera con Pillow)
 ```
 
 ## Licencia
